@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshay Commerce</title>
+
+<!-- Link CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h2>Akshay Commerce</h2>
+<div id="user-section"></div>
+</header>
+
+<!-- Authentication -->
+<div class="auth-container" id="auth">
+<h3>Sign Up</h3>
+<input type="text" id="signup-username" placeholder="Username">
+<input type="password" id="signup-password" placeholder="Password">
+<button onclick="signup()">Sign Up</button>
+
+<h3>Sign In</h3>
+<input type="text" id="login-username" placeholder="Username">
+<input type="password" id="login-password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- Store -->
+<div class="store" id="store">
+<div class="category">
+<button onclick="filterProducts('All')">All</button>
+<button onclick="filterProducts('Electronics')">Electronics</button>
+<button onclick="filterProducts('Fashion')">Fashion</button>
+<button onclick="filterProducts('Accessories')">Accessories</button>
+</div>
+<br>
+<button class="cart-btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+<br><br>
+<div class="products" id="product-list"></div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal" id="cartModal">
+<div class="modal-content">
+<h3>Your Cart</h3>
+<div id="cart-items"></div>
+<h4>Total: ₹<span id="total">0</span></h4>
+<button class="pay-btn" onclick="openPayment()">Proceed to Payment</button>
+<button onclick="closeCart()">Close</button>
+</div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal" id="paymentModal">
+<div class="modal-content">
+<h3>Fake Payment Gateway</h3>
+<input type="text" id="card" placeholder="Card Number">
+<input type="text" id="name" placeholder="Name on Card">
+<input type="text" id="cvv" placeholder="CVV">
+<button class="pay-btn" onclick="processPayment()">Pay Now</button>
+<button onclick="closePayment()">Cancel</button>
+</div>
+</div>
+
+<!-- Link JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
